@@ -1,3 +1,4 @@
+import deals.Deal;
 import taxes.TaxSystem;
 
 public class Company {
@@ -28,5 +29,19 @@ public class Company {
                 + taxSystem.calcTaxFor(debit, credit) + " руб.");
         debit = 0;
         credit = 0;
+    }
+
+    public void applyDeals(Deal[] deals) {
+        int difference;
+
+        for (Deal deal : deals) {
+            debit += deal.getDebitChange();
+            credit += deal.getCreditChange();
+        }
+        difference = debit - credit;
+
+        System.out.println();
+        payTaxes();
+        System.out.println("Разница дохода и расхода составила " + difference + " руб.");
     }
 }

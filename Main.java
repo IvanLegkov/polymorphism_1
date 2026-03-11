@@ -1,3 +1,6 @@
+import deals.Deal;
+import deals.Expenditure;
+import deals.Sale;
 import taxes.TaxDebit;
 import taxes.TaxDebitMinusCredit;
 
@@ -20,5 +23,12 @@ public class Main {
         rosneft.shiftMoney(0);
         rosneft.setTaxSystem(new TaxDebitMinusCredit());
         rosneft.payTaxes();
+        System.out.println();
+
+        Deal gaz = new Sale("", 0, 1_000_000, "100 куб.м. газа в Японию");
+        Deal spg = new Expenditure("", 2_500_000, 0, "Установка по сжижению газа");
+        Deal gaz2 = new Sale("", 0, 5_000_000, "500 куб.м. газа в Китай");
+        Deal ship = new Expenditure("", 3_000_000, 0, "Сухогруз");
+        gazprom.applyDeals(new Deal[]{ gaz, spg, gaz2, ship } );
     }
 }
